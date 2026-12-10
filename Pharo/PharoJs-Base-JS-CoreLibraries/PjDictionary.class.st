@@ -107,6 +107,15 @@ PjDictionary >> keyFrom: anObject [
 	^anObject hash
 ]
 
+{ #category : 'dictionary access' }
+PjDictionary >> removeKey: aKey ifAbsent: aBlock [
+	| theKey |
+	theKey := self keyFrom: aKey.
+	^ (self hasOrInheritsProperty: theKey)
+		  ifTrue: [ self removeKey: theKey ]
+		  ifFalse: aBlock
+]
+
 { #category : 'enumerating' }
 PjDictionary >> values [
 

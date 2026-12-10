@@ -57,6 +57,13 @@ PjIdentityDictionary >> do: aBlock [
 ]
 
 { #category : 'initialize-release' }
+PjIdentityDictionary >> hasOrInheritsProperty: propertyName [
+
+	^ (super hasOrInheritsProperty: propertyName) or: [
+		  map has: propertyName ]
+]
+
+{ #category : 'initialize-release' }
 PjIdentityDictionary >> initialize [
 	super initialize.
 	map := self newMap
@@ -82,6 +89,15 @@ PjIdentityDictionary >> keysAndValuesDo: twoArgsBlock [
 { #category : 'initialize-release' }
 PjIdentityDictionary >> newMap [
 	<javascript: 'return new Map()'>
+]
+
+{ #category : 'initialize-release' }
+PjIdentityDictionary >> removeKey: aKey [
+
+	| oldVal |
+	oldVal := self at: aKey.
+	map delete: aKey.
+	^ oldVal
 ]
 
 { #category : 'dictionary access' }
