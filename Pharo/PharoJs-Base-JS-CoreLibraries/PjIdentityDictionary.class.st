@@ -75,6 +75,11 @@ PjIdentityDictionary >> isEmpty [
 ]
 
 { #category : 'dictionary access' }
+PjIdentityDictionary >> keyFrom: anObject [
+	^ anObject 
+]
+
+{ #category : 'dictionary access' }
 PjIdentityDictionary >> keysAndValuesDo: twoArgsBlock [
 	<javascript: 'let iterator = this.map.entries();
 	let iteration = iterator.next();
