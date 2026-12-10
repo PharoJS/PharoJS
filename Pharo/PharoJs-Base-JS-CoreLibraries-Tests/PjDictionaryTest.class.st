@@ -167,6 +167,28 @@ PjDictionaryTest >> testNonInterference [
 ]
 
 { #category : 'tests' }
+PjDictionaryTest >> testRemoveKeyifAbsent [
+
+	self assertEquivalent: [
+			| d |
+			d := IdentityDictionary new.
+			d at: #x put: 42.
+			d removeKey: #y ifAbsent: [ 113 ].
+			d at: #x ].
+	self assertEquivalent: [
+			| d |
+			d := IdentityDictionary new.
+			d at: #x put: 42.
+			d removeKey: #x ifAbsent: [ 113 ] ].
+		self assertEquivalent: [
+			| d |
+			d := IdentityDictionary new.
+			d at: #x put: 42.
+			d removeKey: #x ifAbsent: [ 113 ].
+			d size ]
+]
+
+{ #category : 'tests' }
 PjDictionaryTest >> testUseEqualObjectsAsKeys [
 	self assert: [
 		|dict firstKey secondKey| 
